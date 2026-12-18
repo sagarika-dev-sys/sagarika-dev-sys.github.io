@@ -3,211 +3,641 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sagarika Sahoo - Homepage</title>
-    
-    <!-- Modern, High-Contrast Google Fonts -->
+    <title>Sagarika Sahoo | CSE Undergraduate & Developer</title>
+    <meta name="description" content="Portfolio of Sagarika Sahoo — B.Tech CSE undergraduate at NIT Raipur building web applications, exploring PyTorch deep learning, and practicing competitive programming in C++.">
+
+    <!-- Google Font: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <style>
-        /* 1. Base Setup */
-        body {
-            margin: 0;
-            padding: 30px 20px;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            color: #231812; /* Deep Espresso Brown - high contrast */
-            text-align: center;
-            min-height: 100vh;
-            position: relative;
+        /* 1. Reset & Base */
+        *, *::before, *::after {
             box-sizing: border-box;
         }
 
-        /* 2. Silk Background Setup */
+        :root {
+            --ink-dark: #1a100a;
+            --ink-body: #332219;
+            --ink-muted: #5a4236;
+            --accent: #9b5130;
+            --accent-hover: #7f3f22;
+            --glass-bg: rgba(255, 255, 255, 0.72);
+            --glass-soft: rgba(255, 255, 255, 0.62);
+            --glass-border: rgba(255, 255, 255, 0.9);
+            --shadow: 0 12px 32px rgba(60, 35, 20, 0.09);
+        }
+
+        body {
+            margin: 0;
+            padding: 36px 20px 48px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--ink-body);
+            background-color: #f4ece5;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* 2. Soft Silk/Leaves Background with Readability Scrim */
         body::before {
             content: "";
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: url('bg-leaves.jpg'); /* Make sure this matches your image filename */
+            inset: 0;
+            background-image:
+                linear-gradient(180deg, rgba(248, 242, 236, 0.42) 0%, rgba(244, 236, 229, 0.52) 100%),
+                url('bg-leaves.jpg');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
-            filter: blur(4px) brightness(0.98); /* Light blur */
-            transform: scale(1.03);
+            filter: blur(5px) brightness(1.01);
+            transform: scale(1.04);
             z-index: -1;
         }
 
-        /* 3. Heading */
-        h1 {
-            font-size: 2.4em;
-            font-weight: 700;
-            color: #1a100a;
-            margin-bottom: 25px;
-            letter-spacing: -0.5px;
-            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+        .page-wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
         }
 
-        /* 4. Frosted Glass Top Navigation */
-        .nav-links {
-            margin: 20px 0 35px 0;
+        /* 3. Top Navigation Bar */
+        .top-nav {
             display: flex;
-            justify-content: center;
-            gap: 12px;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--ink-dark);
+            text-decoration: none;
+            letter-spacing: -0.2px;
+            background: var(--glass-soft);
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 10px;
             flex-wrap: wrap;
         }
 
         .nav-btn {
-            background: rgba(255, 255, 255, 0.65); /* Frosted aesthetic */
-            color: #3d261a;
-            padding: 10px 20px;
-            border-radius: 30px;
+            background: var(--glass-soft);
+            color: var(--ink-dark);
+            padding: 8px 16px;
+            border-radius: 999px;
             text-decoration: none;
             font-weight: 600;
-            font-size: 0.95em;
-            border: 1px solid rgba(255, 255, 255, 0.9);
-            box-shadow: 0 4px 15px rgba(60, 35, 20, 0.08);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            transition: all 0.25s ease;
+            font-size: 0.9rem;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 4px 12px rgba(60, 35, 20, 0.06);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
         }
 
         .nav-btn:hover {
-            background: #a45a38; /* Warm terracotta on hover */
+            background: var(--accent);
             color: #ffffff;
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(164, 90, 56, 0.3);
         }
 
-        /* 5. Main Content Card (Guarantees Sharp Contrast) */
-        .container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 35px;
-            max-width: 680px;
-            margin: 0 auto;
-            padding: 35px 30px;
+        /* 4. Frosted Glass Card Surface */
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
             border-radius: 24px;
-            background: rgba(255, 255, 255, 0.55);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.85);
-            box-shadow: 0 12px 35px rgba(60, 35, 20, 0.08);
-            flex-wrap: wrap;
+            box-shadow: var(--shadow);
+            padding: 32px;
         }
 
-        /* 6. Profile Avatar */
-        .profile-img {
-            width: 170px;
-            height: 170px;
-            object-fit: cover;
+        /* 5. Hero Card */
+        .hero {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+        }
+
+        .avatar-wrap {
+            flex-shrink: 0;
+            padding: 5px;
             border-radius: 50%;
-            border: 4px solid rgba(255, 255, 255, 0.9);
-            box-shadow: 0 8px 25px rgba(60, 35, 20, 0.15);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(155, 81, 48, 0.35));
+            box-shadow: 0 10px 26px rgba(60, 35, 20, 0.14);
+        }
+
+        .profile-img {
+            display: block;
+            width: 176px;
+            height: 176px;
+            object-fit: cover;
+            object-position: center 20%; /* Keeps head & eyes framed cleanly */
+            border-radius: 50%;
             transition: transform 0.3s ease;
         }
 
         .profile-img:hover {
-            transform: scale(1.04);
+            transform: scale(1.03);
         }
 
-        /* 7. Stats Content */
-        .stats-box {
+        .hero-content {
             text-align: left;
-            max-width: 360px;
+            flex: 1;
         }
 
-        .stats-box h2 {
-            font-size: 1.6em;
-            font-weight: 700;
-            color: #1a100a;
-            margin: 0 0 10px 0;
-        }
-
-        .stats-box p {
-            font-size: 0.98em;
-            line-height: 1.6;
-            color: #3e2d24;
-            margin: 0 0 12px 0;
-        }
-
-        .stats-list {
-            margin: 10px 0;
-            padding-left: 0;
-            list-style: none;
-            font-size: 0.95em;
-            line-height: 1.7;
-            color: #2b1c14;
-            font-weight: 500;
-        }
-
-        .stats-list li {
-            position: relative;
-            padding-left: 18px;
-        }
-
-        .stats-list li::before {
-            content: "•";
-            position: absolute;
-            left: 0;
-            color: #a45a38;
-            font-weight: bold;
-        }
-
-        /* 8. Terracotta Accent Resume Button */
-        .resume-btn {
+        .status-badge {
             display: inline-block;
-            background: #a45a38;
-            color: #ffffff;
-            padding: 11px 24px;
-            border-radius: 25px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            color: var(--accent);
+            background: rgba(155, 81, 48, 0.1);
+            border: 1px solid rgba(155, 81, 48, 0.22);
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .hero-content h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--ink-dark);
+            margin: 0 0 6px;
+            letter-spacing: -0.6px;
+            line-height: 1.15;
+        }
+
+        .headline {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 0 0 12px;
+        }
+
+        .bio {
+            font-size: 0.96rem;
+            color: var(--ink-body);
+            margin: 0 0 20px;
+        }
+
+        .cta-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary,
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 20px;
+            border-radius: 999px;
             text-decoration: none;
             font-weight: 600;
-            font-size: 0.95em;
-            margin-top: 10px;
-            box-shadow: 0 6px 18px rgba(164, 90, 56, 0.28);
-            transition: all 0.25s ease;
+            font-size: 0.92rem;
+            transition: all 0.2s ease;
         }
 
-        .resume-btn:hover {
-            background: #8b4525;
+        .btn-primary {
+            background: var(--accent);
+            color: #ffffff;
+            box-shadow: 0 6px 18px rgba(155, 81, 48, 0.28);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
             transform: translateY(-2px);
-            box-shadow: 0 8px 22px rgba(164, 90, 56, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.85);
+            color: var(--ink-dark);
+            border: 1px solid rgba(60, 35, 20, 0.14);
+        }
+
+        .btn-secondary:hover {
+            background: #ffffff;
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* 6. Section Headings */
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--ink-dark);
+            margin: 0 0 18px;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: "";
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent);
+            flex-shrink: 0;
+        }
+
+        /* 7. Highlights Strip (Coding Profiles) */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.68);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            padding: 16px 18px;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-2px);
+            border-color: rgba(155, 81, 48, 0.35);
+        }
+
+        .stat-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--ink-dark);
+            margin: 0 0 2px;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--ink-muted);
+            margin: 0;
+        }
+
+        /* 8. Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.68);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            border-radius: 18px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .project-card.featured {
+            grid-column: 1 / -1;
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .project-card h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--ink-dark);
+            margin: 0;
+        }
+
+        .project-link {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .project-link:hover {
+            text-decoration: underline;
+        }
+
+        .project-card p {
+            font-size: 0.92rem;
+            color: var(--ink-body);
+            margin: 0;
+        }
+
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: auto;
+            padding-top: 4px;
+        }
+
+        .tag {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--ink-dark);
+            background: rgba(155, 81, 48, 0.09);
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        /* 9. Skills */
+        .skills-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .skill-group h3 {
+            font-size: 0.86rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--ink-muted);
+            margin: 0 0 8px;
+        }
+
+        /* 10. Campus & Activity */
+        .activity-line {
+            font-size: 0.94rem;
+            color: var(--ink-body);
+            margin: 0;
+        }
+
+        .activity-line strong {
+            color: var(--ink-dark);
+        }
+
+        /* 11. Footer */
+        footer {
+            text-align: center;
+            font-size: 0.88rem;
+            color: var(--ink-muted);
+            padding-top: 6px;
+        }
+
+        footer a {
+            color: var(--ink-dark);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        /* 12. Responsive Mobile Layout */
+        @media (max-width: 720px) {
+            body {
+                padding: 20px 14px 36px;
+            }
+
+            .card {
+                padding: 24px 20px;
+            }
+
+            .top-nav {
+                justify-content: center;
+            }
+
+            .nav-links {
+                justify-content: center;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+
+            .hero-content {
+                text-align: center;
+            }
+
+            .profile-img {
+                width: 148px;
+                height: 148px;
+            }
+
+            .hero-content h1 {
+                font-size: 1.85rem;
+            }
+
+            .cta-row {
+                justify-content: center;
+            }
+
+            .stats-grid,
+            .projects-grid,
+            .skills-list {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
 
-    <h1>Welcome to Sagarika's Homepage</h1>
+    <div class="page-wrap">
 
-    <!-- TOP NAVIGATION BUTTONS -->
-    <div class="nav-links">
-        <a href="https://leetcode.com/u/2gCMVQXFLg/" target="_blank" class="nav-btn">LeetCode</a>
-        <a href="https://www.codechef.com/users/saggy_2006" target="_blank" class="nav-btn">CodeChef</a>
-        <a href="https://codeforces.com/profile/saggy_2006" target="_blank" class="nav-btn">Codeforces</a>
-        <a href="https://github.com/sagarika-dev-sys" target="_blank" class="nav-btn">GitHub</a>
-    </div>
+        <!-- TOP NAVIGATION -->
+        <header class="top-nav">
+            <a href="#top" class="brand">Sagarika Sahoo</a>
+            <nav class="nav-links" aria-label="External profiles">
+                <a href="https://github.com/sagarika-dev-sys" target="_blank" rel="noopener noreferrer" class="nav-btn">GitHub</a>
+                <a href="https://www.linkedin.com/in/sagarikasahoo2006/" target="_blank" rel="noopener noreferrer" class="nav-btn">LinkedIn</a>
+                <a href="https://leetcode.com/u/2gCMVQXFLg/" target="_blank" rel="noopener noreferrer" class="nav-btn">LeetCode</a>
+                <a href="https://codeforces.com/profile/saggy_2006" target="_blank" rel="noopener noreferrer" class="nav-btn">Codeforces</a>
+                <a href="https://www.codechef.com/users/saggy_2006" target="_blank" rel="noopener noreferrer" class="nav-btn">CodeChef</a>
+            </nav>
+        </header>
 
-    <!-- MAIN TWO-COLUMN SECTION -->
-    <div class="container">
-        
-        <img src="profile.jpg" alt="Sagarika Sahoo" class="profile-img">
+        <main id="top" style="display: contents;">
 
-        <div class="stats-box">
-            <h2>My Coding Journey</h2>
-            <p>I am a student passionate about competitive programming in C and C++.</p>
-            
-            <ul class="stats-list">
-                <li><strong>160+</strong> Solved on LeetCode</li>
-                <li><strong>75+</strong> Active Days Streak</li>
-                <li><strong>1-Star</strong> CodeChef Coder</li>
-            </ul>
-            
-            <a href="resume.pdf" target="_blank" class="resume-btn">View Resume ↗</a>
-        </div>
+            <!-- HERO SECTION -->
+            <section class="card hero">
+                <div class="avatar-wrap">
+                    <img src="profile.jpeg" alt="Portrait of Sagarika Sahoo" class="profile-img">
+                </div>
+
+                <div class="hero-content">
+                    <span class="status-badge">Open to May–July 2027 Internships</span>
+                    <h1>Sagarika Sahoo</h1>
+                    <p class="headline">B.Tech CSE, NIT Raipur (2025–2029) · Web &amp; ML Builder</p>
+                    <p class="bio">
+                        Computer Science undergraduate building practical web applications with JavaScript, React, Node.js, and MySQL, exploring generative deep learning in PyTorch, and solving algorithmic problems in C++.
+                    </p>
+                    <div class="cta-row">
+                        <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary">View Resume ↗</a>
+                        <a href="#projects" class="btn-secondary">Projects</a>
+                        <a href="mailto:ssahoo093.btech2025@cse.nitrr.ac.in" class="btn-secondary">Email Me</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- COMPETITIVE PROGRAMMING SNAPSHOT -->
+            <section class="card" aria-labelledby="cp-heading">
+                <h2 class="section-title" id="cp-heading">Problem Solving &amp; Profiles</h2>
+                <div class="stats-grid">
+                    <a href="https://leetcode.com/u/2gCMVQXFLg/" target="_blank" rel="noopener noreferrer" class="stat-item">
+                        <p class="stat-value">200+ Solved</p>
+                        <p class="stat-label">LeetCode · 1440 rating (12 contests)</p>
+                    </a>
+                    <a href="https://codeforces.com/profile/saggy_2006" target="_blank" rel="noopener noreferrer" class="stat-item">
+                        <p class="stat-value">100+ Solved</p>
+                        <p class="stat-label">Codeforces · 11 contests</p>
+                    </a>
+                    <a href="https://github.com/sagarika-dev-sys" target="_blank" rel="noopener noreferrer" class="stat-item">
+                        <p class="stat-value">GitHub</p>
+                        <p class="stat-label">Web apps, PyTorch GANs &amp; practice</p>
+                    </a>
+                </div>
+            </section>
+
+            <!-- FEATURED PROJECTS -->
+            <section class="card" id="projects" aria-labelledby="projects-heading">
+                <h2 class="section-title" id="projects-heading">Featured Projects</h2>
+                <div class="projects-grid">
+
+                    <article class="project-card featured">
+                        <div class="project-header">
+                            <h3>NexCampus — Campus Coordination Platform</h3>
+                            <a href="https://nexcampus-frontend.onrender.com/signup" target="_blank" rel="noopener noreferrer" class="project-link">Live Demo ↗</a>
+                        </div>
+                        <p>
+                            Built and deployed a campus web platform featuring role-gated access control, MySQL authentication, dynamic real-time chat rooms for item sales, fare splits, and event scheduling, plus an anonymous student grievance portal with admin moderation.
+                        </p>
+                        <div class="tag-row">
+                            <span class="tag">Node.js</span>
+                            <span class="tag">Express.js</span>
+                            <span class="tag">React.js</span>
+                            <span class="tag">MySQL</span>
+                            <span class="tag">Render</span>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-header">
+                            <h3>Deep &amp; Conditional DCGANs (CIFAR-10)</h3>
+                            <a href="https://github.com/sagarika-dev-sys" target="_blank" rel="noopener noreferrer" class="project-link">GitHub ↗</a>
+                        </div>
+                        <p>
+                            Implemented Generator and Discriminator networks in PyTorch for DCGAN and class-conditioned cDCGAN synthetic image generation. Tracked adversarial loss curves and visualized sample outputs across epochs.
+                        </p>
+                        <div class="tag-row">
+                            <span class="tag">Python</span>
+                            <span class="tag">PyTorch</span>
+                            <span class="tag">NumPy</span>
+                            <span class="tag">Matplotlib</span>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-header">
+                            <h3>NITRR Class Locator — Shortest Path</h3>
+                            <a href="https://nitrr-class-locator.netlify.app/maps" target="_blank" rel="noopener noreferrer" class="project-link">Live Map ↗</a>
+                        </div>
+                        <p>
+                            Collaborated with a campus student development team to develop shortest-pathway routing between campus locations on the interactive NIT Raipur map application.
+                        </p>
+                        <div class="tag-row">
+                            <span class="tag">Team Project</span>
+                            <span class="tag">Pathfinding</span>
+                            <span class="tag">Web App</span>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- TECHNICAL SKILLS -->
+            <section class="card" aria-labelledby="skills-heading">
+                <h2 class="section-title" id="skills-heading">Technical Skills</h2>
+                <div class="skills-list">
+                    <div class="skill-group">
+                        <h3>Languages</h3>
+                        <div class="tag-row">
+                            <span class="tag">C++</span>
+                            <span class="tag">C</span>
+                            <span class="tag">Python</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">SQL (MySQL)</span>
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <h3>Web Development</h3>
+                        <div class="tag-row">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                            <span class="tag">Bootstrap</span>
+                            <span class="tag">React.js</span>
+                            <span class="tag">Node.js</span>
+                            <span class="tag">Express.js</span>
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <h3>ML &amp; Data</h3>
+                        <div class="tag-row">
+                            <span class="tag">PyTorch</span>
+                            <span class="tag">NumPy</span>
+                            <span class="tag">Matplotlib</span>
+                            <span class="tag">Jupyter Notebook</span>
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <h3>Tools &amp; Coursework</h3>
+                        <div class="tag-row">
+                            <span class="tag">Git &amp; GitHub</span>
+                            <span class="tag">Render</span>
+                            <span class="tag">VS Code</span>
+                            <span class="tag">DSA</span>
+                            <span class="tag">OOP</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CAMPUS INVOLVEMENT -->
+            <section class="card" aria-labelledby="activity-heading">
+                <h2 class="section-title" id="activity-heading">Campus Involvement</h2>
+                <p class="activity-line">
+                    <strong>Sahyog — The Student Wellbeing Club, NIT Raipur:</strong> Active club member; co-hosted a QUAD Session on UPSC &amp; Civil Services (September 2026).
+                </p>
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer>
+            <p>
+                Connect via <a href="mailto:ssahoo093.btech2025@cse.nitrr.ac.in">ssahoo093.btech2025@cse.nitrr.ac.in</a>
+                · <a href="https://www.linkedin.com/in/sagarikasahoo2006/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                · <a href="https://github.com/sagarika-dev-sys" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </p>
+            <p style="margin-top: 4px;">© 2026 Sagarika Sahoo</p>
+        </footer>
 
     </div>
 
